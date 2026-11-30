@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="30 solved Applied Statistical Analysis R programming practicals with commented code, full questions, theory and explanations."><title>ASA Lab | R Programming Practicals</title><style>
+:root{color-scheme:light;--bg:#f4f6f8;--surface:#fff;--text:#142234;--muted:#526477;--border:#dce3e9;--accent:#12665e;--soft:#e7f3ef;--code:#142130;--codeText:#eaf1f8;--shadow:0 3px 14px #18394a08}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:var(--bg)}button,input,select{font:inherit}button,select{cursor:pointer}button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #e3a33b;outline-offset:3px}header{background:#142a35;color:#fff;padding:22px 0 40px}.wrap{max-width:1080px;margin:auto;padding:0 24px}.brand{display:flex;gap:12px;align-items:center;font-size:14px;font-weight:650;letter-spacing:.05em}.logo{border:1px solid #5e928b;background:#254a50;border-radius:9px;width:36px;height:36px;display:grid;place-items:center;font-size:23px;color:#c1f3df;font-weight:800}.eyebrow{color:#a7d5cc;font-size:12px;letter-spacing:.12em;font-weight:700;text-transform:uppercase;margin:32px 0 5px}h1{font-size:clamp(30px,5vw,48px);line-height:1.1;letter-spacing:-.045em;margin:0 0 12px}.intro{color:#c9d7df;max-width:620px;margin:0}.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.meta span{border:1px solid #49616b;border-radius:6px;padding:4px 10px;font-size:13px;color:#e1e9ed}.toolbar{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;margin:-17px 0 18px;position:relative;box-shadow:var(--shadow);display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,260px);gap:12px}.field{display:flex;flex-direction:column;gap:4px}.field label{font-size:12px;font-weight:700;color:var(--muted)}input,select{width:100%;min-width:0;border:1px solid #bac8d1;border-radius:7px;background:var(--surface);color:var(--text);padding:11px 12px}input::placeholder{color:#728091}.tools{grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.tools span{margin-right:auto;color:var(--muted);font-size:13px}.btn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:7px;padding:7px 12px;font-weight:600;font-size:13px}.btn:hover{background:var(--soft)}.notice{margin:0 0 22px;border-left:3px solid #c49240;background:#fffbec;padding:12px 16px;color:#65501f;font-size:13px;border-radius:0 7px 7px 0}.group{margin:26px 0}.group-head{display:flex;align-items:baseline;gap:12px;margin:0 0 10px}h2{font-size:18px;margin:0;letter-spacing:-.025em}.range{font-size:12px;color:var(--muted)}details.question{background:var(--surface);border:1px solid var(--border);border-radius:10px;margin:9px 0;box-shadow:var(--shadow);overflow:hidden}details[open]{border-color:#8cb9b0}summary{display:flex;align-items:center;gap:12px;padding:17px 16px;cursor:pointer;list-style:none;user-select:none}summary::-webkit-details-marker{display:none}summary:hover{background:#f6faf9}.qnum{flex:none;width:45px;height:36px;border-radius:6px;background:var(--soft);color:var(--accent);display:grid;place-items:center;font-weight:750;font-size:13px}.qtitle{font-weight:670;flex:1;line-height:1.4}.chevron{flex:none;width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:0 5px 4px 5px;transition:transform .15s}details[open] .chevron{transform:rotate(225deg);margin-bottom:-4px}.content{padding:0 18px 20px;border-top:1px solid var(--border)}h3{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin:20px 0 6px}p{margin:0 0 8px}.statement p{margin:5px 0;font-size:14px}.statement .step{padding-left:8px}.description{font-size:14px;color:var(--muted)}.codebox{border-radius:9px;background:var(--code);color:var(--codeText);overflow:hidden;margin-top:9px}.codebar{display:flex;gap:8px;align-items:center;justify-content:space-between;background:#203246;padding:9px 12px;font-size:12px;color:#c4d8e7}.copy{background:#dcece8;color:#153b36;border:0;border-radius:6px;font-size:12px;font-weight:700;padding:7px 12px}.copy:hover{background:#b9e2d6}pre{overflow:auto;max-width:100%;margin:0;padding:16px;font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;tab-size:2;white-space:pre}code{font:inherit}.output{border-left:3px solid #6d9f93;padding:10px 12px;background:#f3f8f6;font-size:14px;border-radius:0 6px 6px 0}footer{border-top:1px solid var(--border);color:var(--muted);font-size:13px;padding:25px 0;margin-top:35px}#empty{padding:30px;text-align:center;color:var(--muted)}[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.skip{position:absolute;top:-80px;left:10px;background:white;padding:10px;z-index:2}.skip:focus{top:10px}@media(max-width:600px){.wrap{padding:0 14px}header{padding:18px 0 34px}.toolbar{grid-template-columns:1fr;padding:12px}.tools{grid-column:auto}.tools span{flex-basis:100%}summary{padding:13px 11px;gap:9px}.qnum{width:39px}.qtitle{font-size:15px}.content{padding:0 12px 16px}pre{font-size:12px;padding:12px}.group-head{gap:8px}h2{font-size:16px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><a class="skip" href="#questions">Skip to questions</a><header><div class="wrap"><div class="brand"><span class="logo" aria-hidden="true">R</span> ASA LAB GUIDE</div><p class="eyebrow">Applied Statistical Analysis</p><h1>R Programming Practicals</h1><p class="intro">A complete practical exam reference. Open any question to read the problem statement, view the commented R program and understand the result.</p><div class="meta"><span>30 solved problems</span><span>Base R</span><span>Step-by-step comments</span></div></div></header><main class="wrap"><div class="toolbar"><div class="field"><label for="search">Search questions or R functions</label><input id="search" type="search" placeholder="e.g. Q16, binomial, t.test" autocomplete="off"></div><div class="field"><label for="topic">Filter by topic</label><select id="topic"><option value="">All topics</option><option value="Data structures">Data structures</option><option value="Electricity datasets">Electricity datasets</option><option value="Descriptive statistics">Descriptive statistics</option><option value="Data visualization">Data visualization</option><option value="Probability distributions">Probability distributions</option><option value="Confidence intervals">Confidence intervals</option><option value="Hypothesis tests">Hypothesis tests</option><option value="ANOVA">ANOVA</option><option value="Variance &amp; independence">Variance &amp; independence</option></select></div><div class="tools"><span id="count" aria-live="polite">30 of 30 questions</span><button class="btn" id="expand" type="button">Expand all</button><button class="btn" id="collapse" type="button">Collapse all</button><button class="btn" id="reset" type="button">Reset filters</button></div></div><aside class="notice"><strong>Dataset note:</strong> Q4–Q15 require the relevant CSV files where specified. Verify headers with <code>names(df)</code>. Q22 and Q28 contain illustrative data; replace with the actual Assignment 5B and 6 values.</aside><div id="questions"><section class="group"><div class="group-head"><h2>Data structures</h2><span class="range">Q1–Q3</span></div><details class="question" id="q1" data-topic="Data structures"><summary><span class="qnum">Q1</span><span class="qtitle">Student Performance Analysis Using R Data Structures</span><span class="chevron" aria-hidden="true"></span></summary><div class="content"><h3>Problem statement</h3><div class="statement"><p class="">Write an R program to perform student performance analysis.</p><p class="step">1. Create vectors containing the names and marks of 8 students in three subjects (Mathematics, Statistics, and Programming).</p><p class="step">2. Create a matrix from the marks vectors and calculate the total and average marks of each student.</p><p class="step">3. Identify students who have scored more than 75 in all three subjects using logical operators.</p><p class="step">4. Create a data frame containing student names, subject-wise marks, total marks, average marks, and result (PASS/FAIL, considering 40 as the minimum passing mark in each subject).</p><p class="step">5. Display the student securing the highest total marks and the summary of the data frame.</p></div><h3>Complete R program</h3><div class="codebox"><div class="codebar"><span>R · Question 1</span><button type="button" class="copy" aria-label="Copy R code for question 1">Copy code</button></div><pre tabindex="0"><code># 1. Create vectors for eight students
+name &lt;- c(&quot;A&quot;,&quot;B&quot;,&quot;C&quot;,&quot;D&quot;,&quot;E&quot;,&quot;F&quot;,&quot;G&quot;,&quot;H&quot;)
+math &lt;- c(80,65,90,35,78,85,60,95)
+stats &lt;- c(85,70,88,45,80,82,55,92)
+prog &lt;- c(90,75,92,50,85,88,65,96)
+# 2. Combine marks into a matrix and calculate totals
+marks &lt;- cbind(math, stats, prog)
+total &lt;- rowSums(marks)
+average &lt;- rowMeans(marks)
+# 3. Select students above 75 in all subjects
+print(name[math &gt; 75 &amp; stats &gt; 75 &amp; prog &gt; 75])
+# 4. Classify each student and create a data frame
+result &lt;- ifelse(math &gt;= 40 &amp; stats &gt;= 40 &amp; prog &gt;= 40,
+                 &quot;PASS&quot;, &quot;FAIL&quot;)
+df &lt;- data.frame(name, math, stats, prog, total,
+                 average, result)
+print(df)
+# 5. Find the highest scorer and display summary
+print(df[which.max(df$total), ])
+print(summary(df))</code></pre></div><h3>Short theory</h3><p class="description">A vector stores values of one type. A matrix is a two-dimensional structure of one type; a data frame can hold different column types. A student passes only if every subject is at least 40.</p><h3>Key terms and explanation</h3><p class="description">c() combines values; cbind() binds columns; rowSums() and rowMeans() work across each student row. &amp; requires all conditions to be true; ifelse() classifies every element. which.max() returns the position of the first maximum.</p><h3>Expected output / interpretation</h3><div class="output">Example: A, C, E, F and H score above 75 in every subject. H has the highest total (283); D fails because Mathematics = 35.</div></div></details><details class="question" id="q2" data-topic="Data structures"><summary><span class="qnum">Q2</span><span class="qtitle">Matrix Operations and Student Ranking</span><span class="chevron" aria-hidden="true"></span></summary><div class="content"><h3>Problem statement</h3><div class="statement"><p class="">Write an R program to analyze the performance of 6 students across 4 subjects.</p><p class="step">1. Create a matrix containing student marks and assign appropriate row and column names.</p><p class="step">2. Calculate row-wise totals and averages and column-wise averages.</p><p class="step">3. Identify the student with the highest and lowest total marks.</p><p class="step">4. Rank students based on their total marks.</p><p class="step">5. Create a data frame containing the original marks, total, average, and rank. Display students with an average greater than the overall class average.</p></div><h3>Complete R program</h3><div class="codebox"><div class="codebar"><span>R · Question 2</span><button type="button" class="copy" aria-label="Copy R code for question 2">Copy code</button></div><pre tabindex="0"><code># 1. Create and name the marks matrix
+marks &lt;- matrix(c(80,75,85,90,
+                  60,65,70,75,
+                  90,95,85,88,
+                  55,60,65,70,
+                  78,82,80,85,
+                  70,75,72,68), nrow=6, byrow=TRUE)
+rownames(marks) &lt;- c(&quot;A&quot;,&quot;B&quot;,&quot;C&quot;,&quot;D&quot;,&quot;E&quot;,&quot;F&quot;)
+colnames(marks) &lt;- c(&quot;Math&quot;,&quot;Stats&quot;,&quot;Prog&quot;,&quot;English&quot;)
+# 2. Calculate totals and averages
+total &lt;- rowSums(marks)
+average &lt;- rowMeans(marks)
+print(colMeans(marks))
+# 3. Highest and lowest students
+print(rownames(marks)[which.max(total)])
+print(rownames(marks)[which.min(total)])
+# 4. Rank by descending total
+ranking &lt;- rank(-total, ties.method=&quot;min&quot;)
+# 5. Create table and filter above class average
+df &lt;- data.frame(marks, total, average, ranking)
+print(df)
+class_avg &lt;- mean(average)
+print(class_avg)
+print(df[average &gt; class_avg, ])</code></pre></div><h3>Short theory</h3><p class="description">A matrix represents student marks in rows and subjects in columns. Ranking in descending order gives rank 1 to the highest total.</p><h3>Key terms and explanation</h3><p class="description">byrow=TRUE fills rows first. colMeans() calculates subject averages. rank(-total) gives highest total rank 1. df[condition, ] selects rows satisfying a condition.</p><h3>Expected output / interpretation</h3><div class="output">Example: C is highest (358) and D is lowest (250). Students A, C and E have averages above the overall class average.</div></div></details><details class="question" id="q3" data-topic="Data structures"><summary><span class="qnum">Q3</span><span class="qtitle">List, Data Frame and Conditional Data Analysis</span><span class="chevron" aria-hidden="true"></span></summary><div class="content"><h3>Problem statement</h3><div class="statement"><p class="">Write an R program to maintain and analyze employee performance records.</p><p class="step">1. Create a list containing employee IDs, names, departments, and performance scores of at least 8 employees.</p><p class="step">2. Convert the list into a data frame.</p><p class="step">3. Calculate the average performance score department-wise.</p><p class="step">4. Classify employees as Excellent (score ≥ 85), Good (70–84), and Average (below 70) using conditional statements.</p><p class="step">5. Display employees belonging to a particular department whose performance score is greater than the overall employee average.</p></div><h3>Complete R program</h3><div class="codebox"><div class="codebar"><span>R · Question 3</span><button type="button" class="copy" aria-label="Copy R code for question 3">Copy code</button></div><pre tabindex="0"><code># 1. Create an employee list
+employees &lt;- list(
+  id = 1:8,
+  name = c(&quot;A&quot;,&quot;B&quot;,&quot;C&quot;,&quot;D&quot;,&quot;E&quot;,&quot;F&quot;,&quot;G&quot;,&quot;H&quot;),
+  dept = c(&quot;IT&quot;,&quot;HR&quot;,&quot;IT&quot;,&quot;HR&quot;,&quot;IT&quot;,&quot;Sales&quot;,&quot;HR&quot;,&quot;Sales&quot;),
+  score = c(90,75,85,60,92,78,65,88))
+# 2. Convert list into data frame
+df &lt;- as.data.frame(employees)
+# 3. Department-wise mean
+print(aggregate(score ~ dept, data=df, FUN=mean))
+# 4. Classify performance
+df$category &lt;- ifelse(df$score &gt;= 85, &quot;Excellent&quot;,
+              ifelse(df$score &gt;= 70, &quot;Good&quot;, &quot;Average&quot;))
+print(df)
+# 5. Filter IT employees above overall mean
+avg &lt;- mean(df$score)
+print(avg)
+print(df[df$dept == &quot;IT&quot; &amp; df$score &gt; avg, ])</code></pre></div><h3>Short theory</h3><p class="description">A list can hold vectors of different types. A data frame organizes these into columns. Grouped analysis summarizes records by category.</p><h3>Key terms and explanation</h3><p class="description">aggregate(score ~ dept, ...) groups scores by department. $ accesses a named column. Nested ifelse() checks the second condition only when the first condition is false.</p><h3>Expected output / interpretation</h3><div class="output">Example: overall mean = 79.125. IT employees A, C and E qualify. Department IT is chosen as the example department.</div></div></details></section><section class="group"><div class="group-head"><h2>Electricity datasets</h2><span class="range">Q4–Q6</span></div><details class="question" id="q4" data-topic="Electricity datasets"><summary><span class="qnum">Q4</span><span class="qtitle">Household Electricity Consumption Analysis</span><span class="chevron" aria-hidden="true"></span></summary><div class="content"><h3>Problem statement</h3><div class="statement"><p class="">Write an R program to analyze household electricity consumption using the provided CSV dataset.</p><p class="step">1. Import the dataset and display its structure, dimensions, and first five records.</p><p class="step">2. Calculate the total number of appliances and electricity consumption per household using the available appliance columns.</p><p class="step">3. Identify the household with the maximum electricity bill and the household with the minimum electricity bill.</p><p class="step">4. Calculate the average electricity bill and identify households whose bills exceed the average.</p><p class="step">5. Display the updated dataset containing the calculated columns.</p></div><h3>Complete R program</h3><div class="codebox"><div class="codebar"><span>R · Question 4</span><button type="button" class="copy" aria-label="Copy R code for question 4">Copy code</button></div><pre tabindex="0"><code># 1. Import electricity CSV and inspect columns
+df &lt;- read.csv(file.choose())
+str(df); print(dim(df)); print(head(df, 5))
+print(names(df))
+# 2. Select actual appliance-count columns
+appliance &lt;- c(&quot;Fan&quot;,&quot;Light&quot;,&quot;TV&quot;,&quot;AC&quot;,&quot;Fridge&quot;)
+df$Total_Appliances &lt;- rowSums(df[, appliance])
+# Replace these example names with actual kWh columns
+energy &lt;- c(&quot;Fan_kWh&quot;,&quot;Light_kWh&quot;,&quot;TV_kWh&quot;,
+            &quot;AC_kWh&quot;,&quot;Fridge_kWh&quot;)
+if (all(energy %in% names(df))) {
+  df$Total_Consumption &lt;- rowSums(df[, energy])
+} else {
+  print(&quot;Energy needs kWh data or power and usage hours&quot;)
+}
+# 3. Find households with maximum and minimum bills
+print(df[which.max(df$Bill), ])
+print(df[which.min(df$Bill), ])
+# 4. Calculate average bill and filter
+avg &lt;- mean(df$Bill, na.rm=TRUE)
+print(avg)
+print(df[which(df$Bill &gt; avg), ])
+# 5. Display updated table
+print(df)</code></pre></div><h3>Short theory</h3><p class="description">CSV files store tabular data. Appliance counts and energy consumption are different quantities. Energy in kWh is power in watts multiplied by usage hours and quantity, divided by 1000.</p><h3>Key terms and explanation</h3><p class="description">read.csv() imports a file; str() displays data types; dim() returns rows and columns. rowSums() adds appliance counts or energy values separately. which() returns matching row positions.</p><h3>Expected output / interpretation</h3><div class="output">Dataset not supplied. Replace illustrative Fan, Light, TV, AC, Fridge, Bill and kWh column names with actual headers. If only counts exist, actual kWh cannot be determined without ratings and usage durations.</div></div></details><details class="question" id="q5" data-topic="Electricity datasets"><summary><span class="qnum">Q5</span><span class="qtitle">Electricity Bill Classification Using Functions and Loops</span><span class="chevron" aria-hidden="true"></span></summary><div class="content"><h3>Problem statement</h3><div class="statement"><p class="">Write an R program to classify households based on their electricity bills.</p><p class="step">1. Import the electricity consumption dataset.</p><p class="step">2. Create a user-defined function to classify bills into Low (below ₹1000), Medium (₹1000– ₹3000), and High (above ₹3000).</p><p class="step">3. Use a for loop to classify every household.</p><p class="step">4. Use if-else statements to display appropriate messages for each category.</p><p class="step">5. Calculate and display the number and percentage of households belonging to each consumption category.</p></div><h3>Complete R program</h3><div class="codebox"><div class="codebar"><span>R · Question 5</span><button type="button" class="copy" aria-label="Copy R code for question 5">Copy code</button></div><pre tabindex="0"><code># 1. Import household CSV
+df &lt;- read.csv(file.choose())
+print(names(df))
+# 2. Function to classify a single bill
+classify &lt;- function(bill) {
+  if (is.na(bill)) return(&quot;Unknown&quot;)
+  if (bill &lt; 1000) {
+    return(&quot;Low&quot;)
+  } else if (bill &lt;= 3000) {
+    return(&quot;Medium&quot;)
+  } else {
+    return(&quot;High&quot;)
+  }
+}
+# 3-4. Classify and display a message for each household
+df$Category &lt;- rep(NA_character_, nrow(df))
+for (i in seq_len(nrow(df))) {
+  df$Category[i] &lt;- classify(df$Bill[i])
+  if (df$Category[i] == &quot;Low&quot;) {
+    print(&quot;Low consumption&quot;)
+  } else if (df$Category[i] == &quot;Medium&quot;) {
+    print(&quot;Medium consumption&quot;)
+  } else if (df$Category[i] == &quot;High&quot;) {
+    print(&quot;High consumption&quot;)
+  } else {
+    print(&quot;Missing bill&quot;)
+  }
+}
+# 5. Count and calculate percentage of all households
+count &lt;- table(factor(df$Category,
+              levels=c(&quot;Low&quot;,&quot;Medium&quot;,&quot;High&quot;,&quot;Unknown&quot;)))
+print(count)
+print(100 * prop.table(count))
+print(df)</code></pre></div><h3>Short theory</h3><p class="description">A user-defined function returns a result for a given input. A for loop repeats an operation for every household. Bills of exactly 1000 or 3000 are Medium.</p><h3>Key terms and explanation</h3><p class="description">function() defines reusable code; return() sends back a value. seq_len(nrow(df)) visits each row safely. table() counts categories; prop.table() divides by the total.</p><h3>Expected output / interpretation</h3><div class="output">Use the actual bill column in place of Bill. Missing bills are reported separately as Unknown; percentages use all households as the denominator.</div></div></details><details class="question" id="q6" data-topic="Electricity datasets"><summary><span class="qnum">Q6</span><span class="qtitle">Appliance Consumption Analysis Using R</span><span class="chevron" aria-hidden="true"></span></summary><div class="content"><h3>Problem statement</h3><div class="statement"><p class="">Using the household electricity consumption dataset, write an R program to:</p><p class="step">1. Calculate the total number of appliances available in each household.</p><p class="step">2. Identify households having more than 5 appliances and an electricity bill greater than ₹3000.</p><p class="step">3. Calculate the average electricity bill for households having an air conditioner and those without an air conditioner.</p><p class="step">4. Identify the appliance contributing the highest total count across all households.</p><p class="step">5. Display the filtered household records and the calculated results.</p></div><h3>Complete R program</h3><div class="codebox"><div class="codebar"><span>R · Question 6</span><button type="button" class="copy" aria-label="Copy R code for question 6">Copy code</button></div><pre tabindex="0"><code># Import household CSV and inspect its headers
+df &lt;- read.csv(file.choose())
+print(names(df))
+# 1. Select appliance-count columns
+appliances &lt;- df[, c(&quot;Fan&quot;,&quot;Light&quot;,&quot;TV&quot;,&quot;AC&quot;,&quot;Fridge&quot;)]
+df$Total &lt;- rowSums(appliances)
+# 2. More than 5 appliances AND bill above 3000
+print(df[which(df$Total &gt; 5 &amp; df$Bill &gt; 3000), ])
+# 3. Mean bills for households with and without AC
+with_ac &lt;- mean(df$Bill[which(df$AC &gt; 0)], na.rm=TRUE)
+without_ac &lt;- mean(df$Bill[which(df$AC == 0)], na.rm=TRUE)
+print(c(With_AC=with_ac, Without_AC=without_ac))
+# 4. Total counts for each appliance
+count &lt;- colSums(appliances, na.rm=TRUE)
+print(count)
+print(names(count)[count == max(count)])
+# 5. Display updated records
+print(df)</code></pre></div><h3>Short theory</h3><p class="description">Conditional filtering selects households that meet multiple requirements. Column totals reveal the most common appliance, while group means compare bills with and without AC.</p><h3>Key terms and explanation</h3><p class="description">rowSums() adds all selected counts in each household. colSums() adds counts across households. AC &gt; 0 means at least one AC; AC == 0 means none. na.rm=TRUE excludes missing values.</p><h3>Expected output / interpretation</h3><div class="output">Actual results depend on the CSV. Replace example column names and confirm AC is a numeric count. Appliance counts alone do not measure electricity consumption.</div></div></details></section><section class="group"><div class="group-head"><h2>Descriptive statistics</h2><span class="range">Q7–Q10</span></div><details class="question" id="q7" data-topic="Descriptive statistics"><summary><span class="qnum">Q7</span><span class="qtitle">Data Cleaning and Statistical Analysis</span><span class="chevron" aria-hidden="true"></span></summary><div class="content"><h3>Problem statement</h3><div class="statement"><p class="">Write an R program using the Students Performance dataset.</p><p class="step">1. Import the dataset and identify missing values column-wise.</p><p class="step">2. Display the number and percentage of missing values in each column.</p><p class="step">3. Replace missing numerical values with the respective column mean and missing categorical values with the respective column mode.</p><p class="step">4. Calculate the mean, median, and standard deviation of Math Scores before and after data cleaning.</p><p class="step">5. Display the cleaned dataset and compare the statistical results.</p></div><h3>Complete R program</h3><div class="codebox"><div class="codebar"><span>R · Question 7</span><button type="button" class="copy" aria-label="Copy R code for question 7">Copy code</button></div><pre tabindex="0"><code># 1. Import and recognize blank/NA values
+df &lt;- read.csv(file.choose(), na.strings=c(&quot;&quot;, &quot;NA&quot;))
+print(names(df))
+# 2. Count and percentage of missing values
+missing &lt;- colSums(is.na(df))
+print(data.frame(Count=missing,
+                 Percent=100*missing/nrow(df)))
+# 3. Function for statistical mode (first in case of tie)
+getmode &lt;- function(x) {
+  t &lt;- table(x)
+  names(t)[which.max(t)]
+}
+# 4. Statistics before cleaning
+stat &lt;- function(x) c(Mean=mean(x, na.rm=TRUE),
+  Median=median(x, na.rm=TRUE), SD=sd(x, na.rm=TRUE))
+before &lt;- stat(df$math.score)
+# Replace missing entries column by column
+for (i in names(df)) {
+  x &lt;- df[[i]]
+  if (all(is.na(x))) next # no observed value to impute
+  if (is.numeric(x)) {
+    x[is.na(x)] &lt;- mean(x, na.rm=TRUE)
+  } else {
+    x[is.na(x)] &lt;- getmode(x)
+  }
+  df[[i]] &lt;- x
+}
+# 5. Compare and display cleaned data
+after &lt;- stat(df$math.score)
+print(rbind(Before=before, After=after))
+print(colSums(is.na(df)))
+print(df)</code></pre></div><h3>Short theory</h3><p class="description">Missing observations are represented by NA. Mean imputation replaces missing numeric values; mode imputation replaces missing categorical values with the most frequent category.</p><h3>Key terms and explanation</h3><p class="description">is.na() detects missing entries; df[[i]] selects a column dynamically. table() gives frequency. R mode() is not the statistical mode. rbind() creates a before/after comparison.</p><h3>Expected output / interpretation</h3><div class="output">Mean imputation preserves the observed mean but may reduce standard deviation. Entirely missing columns cannot be imputed from their own data and are left missing. Verify the actual math.score column.</div></div></details><details class="question" id="q8" data-topic="Descriptive statistics"><summary><span class="qnum">Q8</span><span class="qtitle">Comprehensive Descriptive Statistical Analysis</span><span class="chevron" aria-hidden="true"></span></summary><div class="content"><h3>Problem statement</h3><div class="statement"><p class="">Using the Students Performance dataset, write an R program to:</p><p class="step">1. Calculate mean, median, and mode of Math Scores.</p><p class="step">2. Calculate variance, standard deviation, range, minimum, and maximum.</p><p class="step">3. Calculate Q1, Q2, Q3, and interquartile range.</p><p class="step">4. Calculate the coefficient of variation.</p><p class="step">5. Identify potential outliers using the IQR method and display the corresponding student records.</p></div><h3>Complete R program</h3><div class="codebox"><div class="codebar"><span>R · Question 8</span><button type="button" class="copy" aria-label="Copy R code for question 8">Copy code</button></div><pre tabindex="0"><code># Import student data and select math marks
+df &lt;- read.csv(file.choose())
+x &lt;- na.omit(df$math.score)
+# 1. Central tendency
+print(c(Mean=mean(x), Median=median(x)))
+freq &lt;- table(x)
+print(as.numeric(names(freq)[freq == max(freq)]))
+# 2. Measures of dispersion
+print(c(Variance=var(x), SD=sd(x),
+        Range=max(x)-min(x), Min=min(x), Max=max(x)))
+# 3. Quartiles and interquartile range
+q &lt;- quantile(x, c(0.25,0.50,0.75))
+iqr &lt;- IQR(x)
+print(q); print(iqr)
+# 4. Coefficient of variation
+cv &lt;- sd(x)/mean(x)*100
+print(cv)
+# 5. IQR outlier rule and corresponding records
+lower &lt;- q[1] - 1.5*iqr
+upper &lt;- q[3] + 1.5*iqr
+print(c(Lower=unname(lower), Upper=unname(upper)))
+rows &lt;- which(df$math.score &lt; lower |
+              df$math.score &gt; upper)
+print(df[rows, ])</code></pre></div><h3>Short theory</h3><p class="description">Mean, median and mode measure central tendency. Variance, standard deviation, range, IQR and coefficient of variation measure spread. IQR = Q3 - Q1; CV = 100 x SD / mean.</p><h3>Key terms and explanation</h3><p class="description">quantile() returns the chosen percentile cutoffs. IQR() measures the middle 50% spread. | means OR. Outliers are observations outside Q1 - 1.5 IQR or Q3 + 1.5 IQR.</p><h3>Expected output / interpretation</h3><div class="output">Output depends on the student CSV. The mode code returns all tied most frequent scores; potential outliers are not automatically errors.</div></div></details><details class="question" id="q9" data-topic="Descriptive statistics"><summary><span class="qnum">Q9</span><span class="qtitle">Comparative Statistical Analysis of Two Datasets</span><span class="chevron" aria-hidden="true"></span></summary><div class="content"><h3>Problem statement</h3><div class="statement"><p class="">Write an R program to compare the Students Performance and Mall Customers datasets.</p><p class="step">1. Import both datasets and select Math Score and Annual Income attributes respectively.</p><p class="step">2. Calculate mean, median, standard deviation, and variance for both attributes.</p><p class="step">3. Calculate the coefficient of variation and interquartile range.</p><p class="step">4. Identify which dataset has greater relative variability using the coefficient of variation.</p><p class="step">5. Prepare a comparative summary table and display the results.</p></div><h3>Complete R program</h3><div class="codebox"><div class="codebar"><span>R · Question 9</span><button type="button" class="copy" aria-label="Copy R code for question 9">Copy code</button></div><pre tabindex="0"><code># 1. Select Students CSV first and Mall Customers second
+students &lt;- read.csv(file.choose())
+mall &lt;- read.csv(file.choose())
+print(names(students)); print(names(mall))
+x &lt;- na.omit(students$math.score)
+y &lt;- na.omit(mall$Annual.Income..k..)
+# 2-3. Calculate descriptive statistics for both
+result &lt;- data.frame(
+  Dataset=c(&quot;Students&quot;, &quot;Mall&quot;),
+  Mean=c(mean(x),mean(y)),
+  Median=c(median(x),median(y)),
+  SD=c(sd(x),sd(y)),
+  Variance=c(var(x),var(y)),
+  CV=c(sd(x)/mean(x)*100,sd(y)/mean(y)*100),
+  IQR=c(IQR(x),IQR(y)))
+# 4-5. Display table and higher CV dataset
+print(result)
+print(result$Dataset[result$CV == max(result$CV)])</code></pre></div><h3>Short theory</h3><p class="description">Coefficient of variation (CV) is a unitless relative measure of spread, useful for comparing positive ratio-scale variables measured in different units.</p><h3>Key terms and explanation</h3><p class="description">na.omit() removes missing observations. data.frame() combines statistics into a comparative table. CV expresses standard deviation as a percentage of the mean.</p><h3>Expected output / interpretation</h3><div class="output">Actual CSV results are unavailable. Check the annual income header with names(mall); Annual.Income..k.. is the common R-converted header for Annual Income (k$).</div></div></details><details class="question" id="q10" data-topic="Descriptive statistics"><summary><span class="qnum">Q10</span><span class="qtitle">Statistical Summary Using User-Defined Functions</span><span class="chevron" aria-hidden="true"></span></summary><div class="content"><h3>Problem statement</h3><div class="statement"><p class="">Write an R program to perform descriptive statistical analysis on the Students Performance, Mall Customers, and Iris datasets.</p><p class="step">1. Import all three datasets and handle missing values.</p><p class="step">2. Create a user-defined function to calculate mean, median, mode, standard deviation, and variance.</p><p class="step">3. Apply the function to Math Score, Annual Income, and Petal Length attributes.</p><p class="step">4. Prepare a comparative summary data frame.</p><p class="step">5. Identify the dataset with the highest coefficient of variation and interpret the result.</p></div><h3>Complete R program</h3><div class="codebox"><div class="codebar"><span>R · Question 10</span><button type="button" class="copy" aria-label="Copy R code for question 10">Copy code</button></div><pre tabindex="0"><code># 1. Import two CSVs and load built-in iris data
+students &lt;- read.csv(file.choose())
+mall &lt;- read.csv(file.choose())
+data(iris)
+# 2. Define a statistical summary function
+statistics &lt;- function(x) {
+  x &lt;- na.omit(x)
+  freq &lt;- table(x)
+  mode_value &lt;- as.numeric(names(freq)[which.max(freq)])
+  c(Mean=mean(x), Median=median(x), Mode=mode_value,
+    SD=sd(x), Variance=var(x), CV=100*sd(x)/mean(x))
+}
+# 3. Apply the same function to the three attributes
+a &lt;- statistics(students$math.score)
+b &lt;- statistics(mall$Annual.Income..k..)
+c1 &lt;- statistics(iris$Petal.Length)
+# 4. Create comparative summary
+result &lt;- as.data.frame(rbind(Students=a, Mall=b, Iris=c1))
+print(result)
+# 5. Identify highest relative variation
+print(rownames(result)[result$CV == max(result$CV)])</code></pre></div><h3>Short theory</h3><p class="description">A reusable statistical function avoids repeating the same calculations. The Iris dataset is available in base R. Missing values in the selected numeric columns are omitted.</p><h3>Key terms and explanation</h3><p class="description">data(iris) loads the standard Iris dataset. A function can return a named vector of results. rbind() stacks them; the mode returns the first most frequent value if tied.</p><h3>Expected output / interpretation</h3><div class="output">The highest CV indicates the largest relative spread. Use your lab CSVs and verify headers. If a separate Iris CSV is required, import it and use its petal-length column instead.</div></div></details></section><section class="group"><div class="group-head"><h2>Data visualization</h2><span class="range">Q11–Q15</span></div><details class="question" id="q11" data-topic="Data visualization"><summary><span class="qnum">Q11</span><span class="qtitle">Multiple Graphical Representations of Categorical Data</span><span class="chevron" aria-hidden="true"></span></summary><div class="content"><h3>Problem statement</h3><div class="statement"><p class="">Using the Students Performance dataset, write an R program to:</p><p class="step">1. Generate frequency distribution tables for gender and parental level of education.</p><p class="step">2. Create bar plots representing the gender distribution and parental education categories.</p><p class="step">3. Generate a pie chart representing the percentage distribution of students by test preparation course.</p><p class="step">4. Add appropriate titles, axis labels, and legends.</p><p class="step">5. Display the category having the highest frequency for each variable.</p></div><h3>Complete R program</h3><div class="codebox"><div class="codebar"><span>R · Question 11</span><button type="button" class="copy" aria-label="Copy R code for question 11">Copy code</button></div><pre tabindex="0"><code># Import Students Performance data
+df &lt;- read.csv(file.choose())
+# 1. Frequency tables
+gender &lt;- table(df$gender)
+education &lt;- table(df$parental.level.of.education)
+course &lt;- table(df$test.preparation.course)
+print(gender); print(education); print(course)
+# 2. Bar plots
+barplot(gender, main=&quot;Gender Distribution&quot;,
+        xlab=&quot;Gender&quot;, ylab=&quot;Frequency&quot;, col=&quot;skyblue&quot;)
+barplot(education, main=&quot;Parental Education&quot;,
+        xlab=&quot;Education&quot;, ylab=&quot;Frequency&quot;,
+        col=&quot;lightgreen&quot;, las=2, cex.names=0.65)
+# 3-4. Percentage pie chart and legend
+percent &lt;- 100 * prop.table(course)
+labels &lt;- paste(names(course), round(percent, 2), &quot;%&quot;)
+colors &lt;- rainbow(length(course))
+pie(course, labels=labels, col=colors,
+    main=&quot;Test Preparation Course&quot;)
+legend(&quot;topright&quot;, legend=names(course), fill=colors,
+       cex=0.7)
+# 5. Most frequent categories
+print(names(gender)[gender == max(gender)])
+print(names(education)[education == max(education)])
+print(names(course)[course == max(course)])</code></pre></div><h3>Short theory</h3><p class="description">Frequency is the number of observations in a category. Bar plots compare category frequencies; pie charts show proportions of a total.</p><h3>Key terms and explanation</h3><p class="description">table() counts categories. prop.table() calculates their fractions. main, xlab and ylab specify graph labels; col sets colours; las=2 rotates category labels.</p><h3>Expected output / interpretation</h3><div class="output">Read the tallest bars and largest pie slice. The actual most frequent categories and percentages depend on the CSV.</div></div></details><details class="question" id="q12" data-topic="Data visualization"><summary><span class="qnum">Q12</span><span class="qtitle">Analysis of Continuous Data Using Graphs</span><span class="chevron" aria-hidden="true"></span></summary><div class="content"><h3>Problem statement</h3><div class="statement"><p class="">Using the Students Performance dataset, write an R program to:</p><p class="step">1. Generate a frequency distribution of Math Scores using suitable class intervals.</p><p class="step">2. Plot a histogram with appropriate class intervals.</p><p class="step">3. Generate a frequency polygon using class midpoints.</p><p class="step">4. Create a stem-and-leaf plot for Math Scores.</p><p class="step">5. Identify the most frequently occurring class interval and interpret the distribution.</p></div><h3>Complete R program</h3><div class="codebox"><div class="codebar"><span>R · Question 12</span><button type="button" class="copy" aria-label="Copy R code for question 12">Copy code</button></div><pre tabindex="0"><code># Import data and remove missing math scores
+df &lt;- read.csv(file.choose())
+x &lt;- na.omit(df$math.score)
+# 1. Frequency table using 10-mark intervals
+intervals &lt;- seq(0, 100, by=10)
+classes &lt;- cut(x, breaks=intervals, include.lowest=TRUE)
+freq &lt;- table(classes)
+print(freq)
+# 2. Histogram (assumes scores from 0 to 100)
+h &lt;- hist(x, breaks=intervals, col=&quot;skyblue&quot;,
+          main=&quot;Math Scores&quot;, xlab=&quot;Marks&quot;,
+          ylab=&quot;Frequency&quot;, freq=TRUE)
+# 3. Frequency polygon using histogram midpoints
+plot(h$mids, h$counts, type=&quot;b&quot;, pch=19,
+     main=&quot;Frequency Polygon&quot;, xlab=&quot;Midpoints&quot;,
+     ylab=&quot;Frequency&quot;, col=&quot;blue&quot;)
+# 4. Stem-and-leaf plot
+stem(x)
+# 5. Modal class interval
+print(names(freq)[freq == max(freq)])
+print(c(Mean=mean(x), Median=median(x)))</code></pre></div><h3>Short theory</h3><p class="description">A histogram groups numerical observations into class intervals. A frequency polygon connects class midpoints and frequencies. A stem-and-leaf plot retains individual values.</p><h3>Key terms and explanation</h3><p class="description">seq() generates class boundaries. cut() assigns observations to bins. hist() returns counts and mids. type=&quot;b&quot; draws both points and connecting lines. stem() displays leading and trailing digits.</p><h3>Expected output / interpretation</h3><div class="output">The most frequent interval is the modal class. Inspect whether the histogram is symmetric or skewed and describe where scores concentrate. Actual distribution depends on the dataset.</div></div></details><details class="question" id="q13" data-topic="Data visualization"><summary><span class="qnum">Q13</span><span class="qtitle">Comparative Visualization Using Box Plots</span><span class="chevron" aria-hidden="true"></span></summary><div class="content"><h3>Problem statement</h3><div class="statement"><p class="">Using the Students Performance dataset, write an R program to:</p><p class="step">1. Create a combined box-and-whisker plot for Math, Reading, and Writing scores.</p><p class="step">2. Calculate the five-number summary for each subject.</p><p class="step">3. Identify outliers in each subject using the box plot.</p><p class="step">4. Compare the median scores and variability of the three subjects.</p><p class="step">5. Identify the subject with the highest median score and the subject with the highest variability.</p></div><h3>Complete R program</h3><div class="codebox"><div class="codebar"><span>R · Question 13</span><button type="button" class="copy" aria-label="Copy R code for question 13">Copy code</button></div><pre tabindex="0"><code># Import and select the three subject columns
+df &lt;- read.csv(file.choose())
+math &lt;- na.omit(df$math.score)
+reading &lt;- na.omit(df$reading.score)
+writing &lt;- na.omit(df$writing.score)
+# 1. Combined box plot
+boxplot(math, reading, writing,
+        names=c(&quot;Math&quot;,&quot;Reading&quot;,&quot;Writing&quot;),
+        main=&quot;Subject Comparison&quot;, ylab=&quot;Marks&quot;,
+        col=c(&quot;skyblue&quot;,&quot;pink&quot;,&quot;lightgreen&quot;))
+# 2. Five-number summary for each subject
+print(rbind(Math=fivenum(math), Reading=fivenum(reading),
+            Writing=fivenum(writing)))
+# 3. Outlier values
+print(list(Math=boxplot.stats(math)$out,
+           Reading=boxplot.stats(reading)$out,
+           Writing=boxplot.stats(writing)$out))
+# 4. Compare medians and variability using IQR
+med &lt;- c(Math=median(math), Reading=median(reading),
+         Writing=median(writing))
+spread &lt;- c(Math=IQR(math), Reading=IQR(reading),
+            Writing=IQR(writing))
+print(med); print(spread)
+# 5. Highest median and highest IQR
+print(names(med)[med == max(med)])
+print(names(spread)[spread == max(spread)])</code></pre></div><h3>Short theory</h3><p class="description">A box plot shows the median, middle 50% spread, whiskers and potential outliers. The five-number summary gives minimum, lower hinge, median, upper hinge and maximum.</p><h3>Key terms and explanation</h3><p class="description">fivenum() uses Tukey hinges; boxplot.stats()$out identifies box-plot outliers. IQR() measures the middle half of scores using default sample quartiles.</p><h3>Expected output / interpretation</h3><div class="output">The highest median indicates the highest typical score. The largest IQR indicates the greatest central spread. Actual subjects and outliers depend on CSV.</div></div></details><details class="question" id="q14" data-topic="Data visualization"><summary><span class="qnum">Q14</span><span class="qtitle">Relationship Analysis Using Scatter Plots</span><span class="chevron" aria-hidden="true"></span></summary><div class="content"><h3>Problem statement</h3><div class="statement"><p class="">Using the Students Performance dataset, write an R program to:</p><p class="step">1. Create scatter plots showing the relationship between Math and Reading Scores and Math and Writing Scores.</p><p class="step">2. Calculate the correlation coefficient for both pairs of variables.</p><p class="step">3. Identify which pair has a stronger linear relationship.</p><p class="step">4. Add appropriate titles, labels, and different plotting symbols.</p><p class="step">5. Interpret the relationship based on the scatter plots and correlation coefficients.</p></div><h3>Complete R program</h3><div class="codebox"><div class="codebar"><span>R · Question 14</span><button type="button" class="copy" aria-label="Copy R code for question 14">Copy code</button></div><pre tabindex="0"><code># Import data and preserve row alignment
+df &lt;- read.csv(file.choose())
+math &lt;- df$math.score
+reading &lt;- df$reading.score
+writing &lt;- df$writing.score
+# 1. Draw two scatter plots
+par(mfrow=c(1,2))
+plot(math, reading, pch=19, col=&quot;blue&quot;,
+     main=&quot;Math vs Reading&quot;, xlab=&quot;Math&quot;, ylab=&quot;Reading&quot;)
+plot(math, writing, pch=17, col=&quot;red&quot;,
+     main=&quot;Math vs Writing&quot;, xlab=&quot;Math&quot;, ylab=&quot;Writing&quot;)
+par(mfrow=c(1,1))
+# 2. Pearson correlation for each pair
+r1 &lt;- cor(math, reading, use=&quot;complete.obs&quot;)
+r2 &lt;- cor(math, writing, use=&quot;complete.obs&quot;)
+print(c(Math_Reading=r1, Math_Writing=r2))
+# 3. Compare correlation strengths
+if (abs(r1) &gt; abs(r2)) {
+  print(&quot;Math and Reading: stronger relationship&quot;)
+} else if (abs(r2) &gt; abs(r1)) {
+  print(&quot;Math and Writing: stronger relationship&quot;)
+} else {
+  print(&quot;Equal correlation strength&quot;)
+}</code></pre></div><h3>Short theory</h3><p class="description">Pearson correlation measures linear association on a scale from -1 to +1. The absolute value indicates strength; the sign indicates direction. Correlation is not causation.</p><h3>Key terms and explanation</h3><p class="description">par(mfrow=...) arranges plots. pch sets point symbols. cor(..., use=&quot;complete.obs&quot;) excludes rows missing either member of the pair. abs() removes the sign for strength comparison.</p><h3>Expected output / interpretation</h3><div class="output">An upward scatter pattern and positive r show positive association. A downward pattern and negative r show negative association; r near zero indicates weak linear association.</div></div></details><details class="question" id="q15" data-topic="Data visualization"><summary><span class="qnum">Q15</span><span class="qtitle">Comprehensive Data Visualization and Interpretation</span><span class="chevron" aria-hidden="true"></span></summary><div class="content"><h3>Problem statement</h3><div class="statement"><p class="">Using the Students Performance dataset, write an R program to:</p><p class="step">1. Generate a frequency distribution and bar plot for the gender variable.</p><p class="step">2. Create a histogram and frequency polygon for Math Scores.</p><p class="step">3. Create a box plot comparing Math, Reading, and Writing Scores.</p><p class="step">4. Create a scatter plot between Reading and Writing Scores.</p><p class="step">5. Interpret the graphs by identifying the distribution, variability, outliers, and relationship between the selected numerical variables.</p></div><h3>Complete R program</h3><div class="codebox"><div class="codebar"><span>R · Question 15</span><button type="button" class="copy" aria-label="Copy R code for question 15">Copy code</button></div><pre tabindex="0"><code># Import student CSV
+df &lt;- read.csv(file.choose())
+gender &lt;- table(df$gender)
+math &lt;- na.omit(df$math.score)
+reading &lt;- df$reading.score
+writing &lt;- df$writing.score
+# 1. Frequency distribution and bar plot
+print(gender)
+par(mfrow=c(2,3))
+barplot(gender, main=&quot;Gender&quot;, ylab=&quot;Frequency&quot;)
+# 2. Histogram and frequency polygon
+h &lt;- hist(math, breaks=seq(0,100,10), col=&quot;skyblue&quot;,
+          main=&quot;Math Scores&quot;, xlab=&quot;Marks&quot;, freq=TRUE)
+plot(h$mids, h$counts, type=&quot;b&quot;, pch=19,
+     main=&quot;Frequency Polygon&quot;, xlab=&quot;Midpoints&quot;,
+     ylab=&quot;Frequency&quot;)
+# 3. Box plot of subject scores
+boxplot(math, reading, writing,
+        names=c(&quot;Math&quot;,&quot;Read&quot;,&quot;Write&quot;), main=&quot;Scores&quot;)
+# 4. Reading versus writing scatter plot
+plot(reading, writing, main=&quot;Reading vs Writing&quot;,
+     xlab=&quot;Reading&quot;, ylab=&quot;Writing&quot;, pch=19)
+par(mfrow=c(1,1))
+# 5. Print numerical evidence for interpretation
+print(c(Math_IQR=IQR(math), Read_IQR=IQR(reading,na.rm=TRUE),
+        Write_IQR=IQR(writing,na.rm=TRUE)))
+print(list(Math=boxplot.stats(math)$out,
+           Reading=boxplot.stats(reading)$out,
+           Writing=boxplot.stats(writing)$out))
+print(cor(reading, writing, use=&quot;complete.obs&quot;))</code></pre></div><h3>Short theory</h3><p class="description">A combined visualization examines categorical counts, numerical distributions, central spread, outliers and relationships.</p><h3>Key terms and explanation</h3><p class="description">The bar plot compares categories; histogram and polygon reveal distribution; box plot compares spread and outliers; scatter plot and cor() reveal linear relationships.</p><h3>Expected output / interpretation</h3><div class="output">Use the tallest bar, modal interval, widest IQR and sign/magnitude of correlation to interpret the actual output. Expand the Plots pane if the multi-panel plot is crowded.</div></div></details></section><section class="group"><div class="group-head"><h2>Probability distributions</h2><span class="range">Q16–Q21</span></div><details class="question" id="q16" data-topic="Probability distributions"><summary><span class="qnum">Q16</span><span class="qtitle">Binomial Distribution</span><span class="chevron" aria-hidden="true"></span></summary><div class="content"><h3>Problem statement</h3><div class="statement"><p class="">A manufacturing company produces items with a 5% probability of being defective. Write an R program to:</p><p class="step">1. Calculate the probability of exactly 2 defective items out of 20.</p><p class="step">2. Calculate the probability of at most 2 defective items.</p><p class="step">3. Calculate the probability of more than 2 defective items using dbinom() and pbinom().</p></div><h3>Complete R program</h3><div class="codebox"><div class="codebar"><span>R · Question 16</span><button type="button" class="copy" aria-label="Copy R code for question 16">Copy code</button></div><pre tabindex="0"><code># Given number of items and defect probability
+n &lt;- 20
+p &lt;- 0.05
+x &lt;- 2
+# 1. Exactly 2 defective items
+p1 &lt;- dbinom(x, size=n, prob=p)
+# 2. At most 2 defective items: P(X &lt;= 2)
+p2 &lt;- pbinom(x, size=n, prob=p)
+# 3. More than 2: P(X &gt; 2)
+p3 &lt;- 1 - pbinom(x, size=n, prob=p)
+print(c(Exactly=p1, At_most=p2, More_than=p3))</code></pre></div><h3>Short theory</h3><p class="description">Binomial distribution models the number of successes in n independent trials with constant success probability p. P(X=x) = choose(n,x) p^x (1-p)^(n-x). Here success means defective.</p><h3>Key terms and explanation</h3><p class="description">dbinom() returns exact probability; pbinom() returns cumulative probability P(X &lt;= x). Subtract the cumulative probability from 1 for the upper tail.</p><h3>Expected output / interpretation</h3><div class="output">Exactly 2 = 0.188677; at most 2 = 0.924516; more than 2 = 0.075484 (approximately).</div></div></details><details class="question" id="q17" data-topic="Probability distributions"><summary><span class="qnum">Q17</span><span class="qtitle">Poisson Distribution</span><span class="chevron" aria-hidden="true"></span></summary><div class="content"><h3>Problem statement</h3><div class="statement"><p class="">A help desk receives an average of 5 calls per hour. Write an R program to:</p><p class="step">1. Calculate the probability of receiving exactly 3 calls.</p><p class="step">2. Calculate the probability of receiving at most 3 calls.</p><p class="step">3. Calculate the probability of receiving more than 3 calls using dpois() and ppois().</p></div><h3>Complete R program</h3><div class="codebox"><div class="codebar"><span>R · Question 17</span><button type="button" class="copy" aria-label="Copy R code for question 17">Copy code</button></div><pre tabindex="0"><code># Given average calls per hour
+lambda &lt;- 5
+x &lt;- 3
+# 1. Exactly 3 calls
+p1 &lt;- dpois(x, lambda)
+# 2. At most 3 calls
+p2 &lt;- ppois(x, lambda)
+# 3. More than 3 calls
+p3 &lt;- 1 - ppois(x, lambda)
+print(c(Exactly=p1, At_most=p2, More_than=p3))</code></pre></div><h3>Short theory</h3><p class="description">Poisson distribution models event counts in a fixed interval at a constant average rate lambda, assuming independent occurrences. P(X=x) = exp(-lambda) lambda^x / x!.</p><h3>Key terms and explanation</h3><p class="description">dpois() gives exact count probability. ppois() gives cumulative probability. lambda is the expected number of events in the specified interval.</p><h3>Expected output / interpretation</h3><div class="output">Exactly 3 = 0.140374; at most 3 = 0.265026; more than 3 = 0.734974.</div></div></details><details class="question" id="q18" data-topic="Probability distributions"><summary><span class="qnum">Q18</span><span class="qtitle">Normal Distribution and Z-Score</span><span class="chevron" aria-hidden="true"></span></summary><div class="content"><h3>Problem statement</h3><div class="statement"><p class="">Student marks are normally distributed with a mean of 65 and standard deviation of 10. Write an R program to:</p><p class="step">1. Calculate the probability of a student scoring less than 55.</p><p class="step">2. Calculate the probability of scoring between 55 and 75.</p><p class="step">3. Calculate the Z-score for a student scoring 75 and plot the normal distribution curve.</p></div><h3>Complete R program</h3><div class="codebox"><div class="codebar"><span>R · Question 18</span><button type="button" class="copy" aria-label="Copy R code for question 18">Copy code</button></div><pre tabindex="0"><code># Given population mean and standard deviation
+mu &lt;- 65
+sigma &lt;- 10
+# 1. Probability of marks below 55
+p1 &lt;- pnorm(55, mean=mu, sd=sigma)
+# 2. Probability of marks between 55 and 75
+p2 &lt;- pnorm(75, mu, sigma) - pnorm(55, mu, sigma)
+# 3. Z-score at 75
+z &lt;- (75 - mu)/sigma
+print(c(Below55=p1, Between55and75=p2, Z_score=z))
+# Draw the normal probability density curve
+x &lt;- seq(mu-4*sigma, mu+4*sigma, by=0.1)
+y &lt;- dnorm(x, mean=mu, sd=sigma)
+plot(x, y, type=&quot;l&quot;, lwd=2, col=&quot;blue&quot;,
+     main=&quot;Normal Distribution&quot;, xlab=&quot;Marks&quot;,
+     ylab=&quot;Density&quot;)
+abline(v=c(55,65,75), lty=2, col=&quot;gray40&quot;)</code></pre></div><h3>Short theory</h3><p class="description">A normal distribution is a symmetric bell-shaped continuous distribution determined by mean and standard deviation. Z = (X - mean) / SD gives distance from the mean in standard deviation units.</p><h3>Key terms and explanation</h3><p class="description">pnorm() calculates area to the left. Subtract two cumulative probabilities for an interval. dnorm() gives density, not probability of an exact continuous value; type=&quot;l&quot; draws a line.</p><h3>Expected output / interpretation</h3><div class="output">P(X &lt; 55) = 0.158655; P(55 &lt; X &lt; 75) = 0.682689; Z = 1. Score 75 is one standard deviation above the mean.</div></div></details><details class="question" id="q19" data-topic="Probability distributions"><summary><span class="qnum">Q19</span><span class="qtitle">Chi-Square Distribution</span><span class="chevron" aria-hidden="true"></span></summary><div class="content"><h3>Problem statement</h3><div class="statement"><p class="">Write an R program using the Chi-square distribution with 5 degrees of freedom to:</p><p class="step">1. Calculate the density at x = 8 using dchisq().</p><p class="step">2. Calculate the probability of X being less than or equal to 8 using pchisq().</p><p class="step">3. Calculate the probability of X being greater than 8.</p></div><h3>Complete R program</h3><div class="codebox"><div class="codebar"><span>R · Question 19</span><button type="button" class="copy" aria-label="Copy R code for question 19">Copy code</button></div><pre tabindex="0"><code># Given chi-square value and degrees of freedom
+x &lt;- 8
+degrees &lt;- 5
+# 1. Probability density at x = 8
+p1 &lt;- dchisq(x, df=degrees)
+# 2. Cumulative probability P(X &lt;= 8)
+p2 &lt;- pchisq(x, df=degrees)
+# 3. Upper-tail probability P(X &gt; 8)
+p3 &lt;- pchisq(x, df=degrees, lower.tail=FALSE)
+print(c(Density=p1, Cumulative=p2, Upper_tail=p3))</code></pre></div><h3>Short theory</h3><p class="description">The chi-square distribution is continuous, non-negative and determined by degrees of freedom (df). It is used in variance estimation and categorical tests.</p><h3>Key terms and explanation</h3><p class="description">dchisq() calculates density. pchisq() calculates cumulative area. lower.tail=FALSE directly returns the upper-tail probability.</p><h3>Expected output / interpretation</h3><div class="output">Density = 0.055112; cumulative probability = 0.843764; upper-tail probability = 0.156236.</div></div></details><details class="question" id="q20" data-topic="Probability distributions"><summary><span class="qnum">Q20</span><span class="qtitle">Student&#x27;s t-Distribution</span><span class="chevron" aria-hidden="true"></span></summary><div class="content"><h3>Problem statement</h3><div class="statement"><p class="">Write an R program using Student&#x27;s t-distribution with 10 degrees of freedom to:</p><p class="step">1. Calculate the density at t = 2.</p><p class="step">2. Calculate the probability of T being less than or equal to 2.</p><p class="step">3. Calculate the two-tailed probability using dt() and pt().</p></div><h3>Complete R program</h3><div class="codebox"><div class="codebar"><span>R · Question 20</span><button type="button" class="copy" aria-label="Copy R code for question 20">Copy code</button></div><pre tabindex="0"><code># Given t value and degrees of freedom
+t &lt;- 2
+degrees &lt;- 10
+# 1. Density at t = 2
+p1 &lt;- dt(t, df=degrees)
+# 2. Cumulative probability P(T &lt;= 2)
+p2 &lt;- pt(t, df=degrees)
+# 3. Two-tailed probability P(|T| &gt;= 2)
+p3 &lt;- 2 * pt(abs(t), df=degrees, lower.tail=FALSE)
+print(c(Density=p1, Cumulative=p2, Two_tail=p3))</code></pre></div><h3>Short theory</h3><p class="description">Student&#x27;s t-distribution is symmetric with heavier tails than the standard normal distribution. It is commonly used for inference about a mean when population SD is unknown.</p><h3>Key terms and explanation</h3><p class="description">dt() returns density; pt() returns cumulative probability. Since the distribution is symmetric, multiply the upper-tail probability at abs(t) by two.</p><h3>Expected output / interpretation</h3><div class="output">Density = 0.061146; cumulative probability = 0.963306; two-tailed probability = 0.073388.</div></div></details><details class="question" id="q21" data-topic="Probability distributions"><summary><span class="qnum">Q21</span><span class="qtitle">F-Distribution</span><span class="chevron" aria-hidden="true"></span></summary><div class="content"><h3>Problem statement</h3><div class="statement"><p class="">Write an R program using the F-distribution with numerator degrees of freedom = 5 and denominator degrees of freedom = 10 to:</p><p class="step">1. Calculate the density at F = 2.5.</p><p class="step">2. Calculate the probability of F being less than or equal to 2.5.</p><p class="step">3. Calculate the probability of F being greater than 2.5.</p></div><h3>Complete R program</h3><div class="codebox"><div class="codebar"><span>R · Question 21</span><button type="button" class="copy" aria-label="Copy R code for question 21">Copy code</button></div><pre tabindex="0"><code># Given degrees of freedom and F value
+df1 &lt;- 5
+df2 &lt;- 10
+f &lt;- 2.5
+# 1. Density at F = 2.5
+p1 &lt;- df(f, df1, df2)
+# 2. Probability F &lt;= 2.5
+p2 &lt;- pf(f, df1, df2)
+# 3. Probability F &gt; 2.5
+p3 &lt;- pf(f, df1, df2, lower.tail=FALSE)
+print(c(Density=p1, Cumulative=p2, Upper_tail=p3))</code></pre></div><h3>Short theory</h3><p class="description">The F-distribution is continuous and non-negative. It has two degrees of freedom: numerator df1 and denominator df2. It is used in ANOVA and variance ratio tests.</p><h3>Key terms and explanation</h3><p class="description">df() is the F density function. pf() gives cumulative probability. Keep the numerator and denominator degrees of freedom in the correct order.</p><h3>Expected output / interpretation</h3><div class="output">Density = 0.093595; cumulative probability = 0.897998; upper-tail probability = 0.102002.</div></div></details></section><section class="group"><div class="group-head"><h2>Confidence intervals</h2><span class="range">Q22–Q23</span></div><details class="question" id="q22" data-topic="Confidence intervals"><summary><span class="qnum">Q22</span><span class="qtitle">Confidence Interval for Population Mean</span><span class="chevron" aria-hidden="true"></span></summary><div class="content"><h3>Problem statement</h3><div class="statement"><p class="">Consider the marks of 15 students given in Assignment 5B. Write an R program to:</p><p class="step">1. Calculate the sample mean and standard deviation.</p><p class="step">2. Calculate the 95% confidence interval for the population mean using the Student&#x27;s t- distribution.</p><p class="step">3. Verify the result using the t.test() function.</p></div><h3>Complete R program</h3><div class="codebox"><div class="codebar"><span>R · Question 22</span><button type="button" class="copy" aria-label="Copy R code for question 22">Copy code</button></div><pre tabindex="0"><code># Example marks only: replace with Assignment 5B values
+marks &lt;- c(65,70,72,68,75,80,69,71,74,78,
+           66,73,77,82,76)
+# 1. Sample size, mean and standard deviation
+n &lt;- length(marks)
+xbar &lt;- mean(marks)
+s &lt;- sd(marks)
+print(c(Mean=xbar, SD=s))
+# 2. Calculate 95% confidence interval manually
+alpha &lt;- 0.05
+tvalue &lt;- qt(1-alpha/2, df=n-1)
+margin &lt;- tvalue * s/sqrt(n)
+lower &lt;- xbar - margin
+upper &lt;- xbar + margin
+print(c(Lower=lower, Upper=upper))
+# 3. Verify with the built-in t-test
+result &lt;- t.test(marks, conf.level=0.95)
+print(result$conf.int)</code></pre></div><h3>Short theory</h3><p class="description">For independent approximately normal observations with unknown population SD, the 95% t-confidence interval is sample mean +/- t critical x s/sqrt(n).</p><h3>Key terms and explanation</h3><p class="description">length() counts observations; qt() gives the critical t-value; sqrt() calculates square root; conf.int is the confidence interval returned by t.test().</p><h3>Expected output / interpretation</h3><div class="output">Example only: mean = 73.0667; sample SD = 5.0209; 95% confidence interval = (70.2862, 75.8472). Both methods agree. Replace the sample with Assignment 5B marks.</div></div></details><details class="question" id="q23" data-topic="Confidence intervals"><summary><span class="qnum">Q23</span><span class="qtitle">Confidence Interval for Population Proportion</span><span class="chevron" aria-hidden="true"></span></summary><div class="content"><h3>Problem statement</h3><div class="statement"><p class="">A survey was conducted among 60 students, out of which 42 students passed. Write an R program to:</p><p class="step">1. Calculate the sample proportion of students who passed.</p><p class="step">2. Calculate the 95% confidence interval for the population proportion using prop.test().</p><p class="step">3. Calculate and display the critical Z-value for a 95% confidence level and interpret the confidence interval.</p></div><h3>Complete R program</h3><div class="codebox"><div class="codebar"><span>R · Question 23</span><button type="button" class="copy" aria-label="Copy R code for question 23">Copy code</button></div><pre tabindex="0"><code># Given students and number who passed
+n &lt;- 60
+x &lt;- 42
+# 1. Sample proportion
+p &lt;- x/n
+print(p)
+# 2. 95% confidence interval (default correction)
+result &lt;- prop.test(x, n, conf.level=0.95)
+print(result$conf.int)
+# 3. Critical Z value at 95% confidence
+z &lt;- qnorm(0.975)
+print(z)</code></pre></div><h3>Short theory</h3><p class="description">A population proportion describes the fraction of a population with a characteristic. Sample proportion = successes / sample size. A 95% confidence procedure captures the true proportion in 95% of repeated samples under its assumptions.</p><h3>Key terms and explanation</h3><p class="description">prop.test() gives a score-based interval with continuity correction by default. qnorm(0.975) returns the standard normal 97.5th percentile, the positive critical value for 95% confidence.</p><h3>Expected output / interpretation</h3><div class="output">Sample proportion = 0.70; critical Z = 1.959964. The default corrected score interval is approximately (0.5663, 0.8080). It estimates the true population pass proportion.</div></div></details></section><section class="group"><div class="group-head"><h2>Hypothesis tests</h2><span class="range">Q24–Q26</span></div><details class="question" id="q24" data-topic="Hypothesis tests"><summary><span class="qnum">Q24</span><span class="qtitle">One-Sample t-Test</span><span class="chevron" aria-hidden="true"></span></summary><div class="content"><h3>Problem statement</h3><div class="statement"><p class="">A college assumes that the average marks of students are 70. Given the sample marks: 68, 72, 75, 70, 69, 74, 71, 73, 67, 76 Write an R program to:</p><p class="step">1. Perform a one-sample t-test at a 5% significance level.</p><p class="step">2. State the null and alternative hypotheses.</p><p class="step">3. Display the test statistic, p-value, and conclusion.</p></div><h3>Complete R program</h3><div class="codebox"><div class="codebar"><span>R · Question 24</span><button type="button" class="copy" aria-label="Copy R code for question 24">Copy code</button></div><pre tabindex="0"><code># Given sample marks
+marks &lt;- c(68,72,75,70,69,74,71,73,67,76)
+# 1. Two-sided one-sample t-test
+result &lt;- t.test(marks, mu=70, alternative=&quot;two.sided&quot;)
+# 2. State hypotheses
+print(&quot;H0: Population mean = 70&quot;)
+print(&quot;H1: Population mean is not 70&quot;)
+# 3. Display test statistic, p-value and decision
+print(result)
+print(result$statistic)
+print(result$p.value)
+if (result$p.value &lt;= 0.05) {
+  print(&quot;Reject H0&quot;)
+} else {
+  print(&quot;Fail to reject H0&quot;)
+}</code></pre></div><h3>Short theory</h3><p class="description">One-sample t-test compares a sample mean to a specified population mean. H0: population mean = 70. H1: population mean is not 70. Significance level = 0.05.</p><h3>Key terms and explanation</h3><p class="description">mu is the hypothesized mean. The test statistic is (sample mean - mu)/(sample SD/sqrt(n)). p.value is compared to alpha; failing to reject is not proof that H0 is true.</p><h3>Expected output / interpretation</h3><div class="output">t = 1.566699; df = 9; p = 0.151627. Fail to reject H0 at 5%. There is insufficient evidence that the population mean differs from 70.</div></div></details><details class="question" id="q25" data-topic="Hypothesis tests"><summary><span class="qnum">Q25</span><span class="qtitle">Two-Sample t-Test</span><span class="chevron" aria-hidden="true"></span></summary><div class="content"><h3>Problem statement</h3><div class="statement"><p class="">Consider the marks of two groups of students:</p><p class="">• Group A: 65, 68, 70, 66, 72, 69, 67, 71, 64, 68</p><p class="">• Group B: 72, 75, 78, 74, 76, 73, 79, 77, 71, 75 Write an R program to:</p><p class="step">1. Perform a two-sample t-test assuming equal population variances.</p><p class="step">2. State the null and alternative hypotheses.</p><p class="step">3. Interpret the test result using the p-value at a 5% significance level.</p></div><h3>Complete R program</h3><div class="codebox"><div class="codebar"><span>R · Question 25</span><button type="button" class="copy" aria-label="Copy R code for question 25">Copy code</button></div><pre tabindex="0"><code># Given marks of two independent groups
+A &lt;- c(65,68,70,66,72,69,67,71,64,68)
+B &lt;- c(72,75,78,74,76,73,79,77,71,75)
+# 1. Two-sided pooled t-test
+result &lt;- t.test(A, B, var.equal=TRUE)
+# 2. State hypotheses
+print(&quot;H0: Mean A = Mean B&quot;)
+print(&quot;H1: Means differ&quot;)
+# 3. Display test result and conclusion
+print(result)
+if (result$p.value &lt;= 0.05) {
+  print(&quot;Reject H0: Significant difference in means&quot;)
+} else {
+  print(&quot;Fail to reject H0&quot;)
+}</code></pre></div><h3>Short theory</h3><p class="description">The pooled two-sample t-test compares means of independent groups under the equal population variance assumption. H0: mean A = mean B. H1: the means differ.</p><h3>Key terms and explanation</h3><p class="description">var.equal=TRUE uses the pooled sample variance. Without it, R performs Welch&#x27;s t-test. The two-sided p-value tests for a difference in either direction.</p><h3>Expected output / interpretation</h3><div class="output">Mean A = 68; mean B = 75; t = -6.062178; df = 18; p = 0.000009925. Reject H0: the group means differ significantly.</div></div></details><details class="question" id="q26" data-topic="Hypothesis tests"><summary><span class="qnum">Q26</span><span class="qtitle">Independent-Samples t-Test and Wilcoxon Test</span><span class="chevron" aria-hidden="true"></span></summary><div class="content"><h3>Problem statement</h3><div class="statement"><p class="">Consider the marks of students taught using Traditional and Smart Classroom teaching methods:</p><p class="">• Traditional: 65, 70, 68, 72, 66, 69, 71, 67</p><p class="">• Smart: 72, 76, 74, 78, 73, 77, 75, 79 Write an R program to:</p><p class="step">1. Perform an independent-samples t-test.</p><p class="step">2. Perform a Wilcoxon rank-sum test on the same data.</p><p class="step">3. Compare and interpret the results of both tests.</p></div><h3>Complete R program</h3><div class="codebox"><div class="codebar"><span>R · Question 26</span><button type="button" class="copy" aria-label="Copy R code for question 26">Copy code</button></div><pre tabindex="0"><code># Given independent samples
+traditional &lt;- c(65,70,68,72,66,69,71,67)
+smart &lt;- c(72,76,74,78,73,77,75,79)
+# 1. Welch independent-samples t-test
+tresult &lt;- t.test(traditional, smart)
+# 2. Wilcoxon rank-sum test (normal approximation)
+wresult &lt;- wilcox.test(traditional, smart, exact=FALSE)
+# 3. Compare results and decisions
+print(tresult)
+print(wresult)
+pvalues &lt;- c(t_test=tresult$p.value,
+             Wilcoxon=wresult$p.value)
+print(pvalues)
+print(ifelse(pvalues &lt;= 0.05, &quot;Reject H0&quot;,
+             &quot;Fail to reject H0&quot;))</code></pre></div><h3>Short theory</h3><p class="description">Welch&#x27;s independent t-test compares population means without assuming equal variances. Wilcoxon rank-sum compares distributions using ranks; a location-shift interpretation requires similar distribution shapes.</p><h3>Key terms and explanation</h3><p class="description">t.test() defaults to Welch when two independent vectors are supplied. wilcox.test() ranks pooled observations. exact=FALSE requests an approximation suitable when ties occur.</p><h3>Expected output / interpretation</h3><div class="output">Welch t = -5.715476, df = 14, p = 0.00005338. Wilcoxon W = 0.5, p = 0.001122 (approx.). Both reject their null hypotheses at 5%. Smart scores are higher in this sample.</div></div></details></section><section class="group"><div class="group-head"><h2>ANOVA</h2><span class="range">Q27–Q28</span></div><details class="question" id="q27" data-topic="ANOVA"><summary><span class="qnum">Q27</span><span class="qtitle">One-Way ANOVA</span><span class="chevron" aria-hidden="true"></span></summary><div class="content"><h3>Problem statement</h3><div class="statement"><p class="">The marks of students taught using three different teaching methods are given below:</p><p class="">• Traditional: 65, 68, 70, 66, 72</p><p class="">• Smart: 72, 75, 78, 74, 76</p><p class="">• Blended: 78, 80, 82, 79, 81 Write an R program to:</p><p class="step">1. Create a data frame containing marks and teaching methods.</p><p class="step">2. Perform a one-way ANOVA to compare the mean marks of the three groups.</p><p class="step">3. Display the ANOVA summary and interpret the p-value at a 5% significance level.</p></div><h3>Complete R program</h3><div class="codebox"><div class="codebar"><span>R · Question 27</span><button type="button" class="copy" aria-label="Copy R code for question 27">Copy code</button></div><pre tabindex="0"><code># Given marks for three teaching methods
+traditional &lt;- c(65,68,70,66,72)
+smart &lt;- c(72,75,78,74,76)
+blended &lt;- c(78,80,82,79,81)
+# 1. Combine marks and group labels
+marks &lt;- c(traditional, smart, blended)
+method &lt;- factor(rep(c(&quot;Traditional&quot;,&quot;Smart&quot;,&quot;Blended&quot;),
+                     each=5))
+df &lt;- data.frame(marks, method)
+print(df)
+# 2. Perform one-way ANOVA
+result &lt;- aov(marks ~ method, data=df)
+# 3. Display ANOVA table and compare p-value
+print(summary(result))
+p &lt;- summary(result)[[1]][&quot;method&quot;, &quot;Pr(&gt;F)&quot;]
+if (p &lt;= 0.05) {
+  print(&quot;Reject H0: At least one mean differs&quot;)
+} else {
+  print(&quot;Fail to reject H0&quot;)
+}</code></pre></div><h3>Short theory</h3><p class="description">One-way ANOVA tests whether independent groups have equal population means. H0: all three means are equal. H1: at least one differs. F = between-group mean square / within-group mean square.</p><h3>Key terms and explanation</h3><p class="description">rep(..., each=5) repeats each method five times. factor() marks a categorical variable. aov() fits an ANOVA model; summary() gives degrees of freedom, sums of squares, mean squares, F and p-value.</p><h3>Expected output / interpretation</h3><div class="output">Group means: 68.2, 75, 80. F = 33.51592; df = (2, 12); p = 0.000012254. Reject H0: at least one mean differs. ANOVA alone does not identify which pairs differ; TukeyHSD(result) can be used for that.</div></div></details><details class="question" id="q28" data-topic="ANOVA"><summary><span class="qnum">Q28</span><span class="qtitle">Two-Way ANOVA</span><span class="chevron" aria-hidden="true"></span></summary><div class="content"><h3>Problem statement</h3><div class="statement"><p class="">A college wants to study the effect of teaching method and study-hours category on student marks. Use the data provided in Assignment 6. Write an R program to:</p><p class="step">1. Create a data frame containing marks, teaching method, and study-hours category.</p><p class="step">2. Perform two-way ANOVA using the interaction between teaching method and study hours.</p><p class="step">3. Interpret the effects of teaching method, study hours, and their interaction.</p></div><h3>Complete R program</h3><div class="codebox"><div class="codebar"><span>R · Question 28</span><button type="button" class="copy" aria-label="Copy R code for question 28">Copy code</button></div><pre tabindex="0"><code># Example only: replace with Assignment 6 observations
+marks &lt;- c(60,62,64,70,72,74,
+           65,67,69,78,80,82)
+# 1. Create labels for 2 methods x 2 hours categories
+method &lt;- factor(rep(c(&quot;Traditional&quot;,&quot;Smart&quot;), each=6))
+hours &lt;- factor(rep(c(&quot;Low&quot;,&quot;High&quot;), each=3, times=2))
+df &lt;- data.frame(marks, method, hours)
+print(df)
+# 2. Fit both main effects and the interaction
+result &lt;- aov(marks ~ method * hours, data=df)
+# 3. Display and interpret all three effects
+print(summary(result))
+p &lt;- summary(result)[[1]][1:3, &quot;Pr(&gt;F)&quot;]
+names(p) &lt;- c(&quot;Method&quot;,&quot;Hours&quot;,&quot;Interaction&quot;)
+print(p)
+print(ifelse(p &lt;= 0.05, &quot;Significant&quot;, &quot;Not significant&quot;))</code></pre></div><h3>Short theory</h3><p class="description">Two-way ANOVA tests two categorical factors and their interaction. An interaction means the effect of one factor depends on the level of the other. Replication is needed to estimate residual error in a full interaction model.</p><h3>Key terms and explanation</h3><p class="description">method * hours expands to method + hours + method:hours. The ANOVA summary has one row per effect. Compare each p-value with 0.05. Assumptions include independent observations, approximately normal residuals and similar variances.</p><h3>Expected output / interpretation</h3><div class="output">Assignment 6 data are absent; this is a balanced illustrative example, not the original answer. Replace marks and matching factor labels. Interpret interaction first, then main effects in context.</div></div></details></section><section class="group"><div class="group-head"><h2>Variance &amp; independence</h2><span class="range">Q29–Q30</span></div><details class="question" id="q29" data-topic="Variance &amp; independence"><summary><span class="qnum">Q29</span><span class="qtitle">F-Test for Equality of Variances</span><span class="chevron" aria-hidden="true"></span></summary><div class="content"><h3>Problem statement</h3><div class="statement"><p class="">Consider the marks of students from two divisions:</p><p class="">• Division A: 65, 68, 70, 72, 66, 69, 71, 67, 73, 70</p><p class="">• Division B: 55, 80, 62, 90, 50, 75, 68, 85, 45, 70 Write an R program to:</p><p class="step">1. Calculate the variances of both divisions.</p><p class="step">2. Perform an F-test using var.test().</p><p class="step">3. State the hypotheses and interpret the test result at a 5% significance level.</p></div><h3>Complete R program</h3><div class="codebox"><div class="codebar"><span>R · Question 29</span><button type="button" class="copy" aria-label="Copy R code for question 29">Copy code</button></div><pre tabindex="0"><code># Given marks from two divisions
+A &lt;- c(65,68,70,72,66,69,71,67,73,70)
+B &lt;- c(55,80,62,90,50,75,68,85,45,70)
+# 1. Calculate both sample variances
+print(c(Variance_A=var(A), Variance_B=var(B)))
+# 2. Two-sided F-test
+result &lt;- var.test(A, B)
+print(result)
+# 3. State hypotheses and display conclusion
+print(&quot;H0: Variances are equal&quot;)
+print(&quot;H1: Variances differ&quot;)
+if (result$p.value &lt;= 0.05) {
+  print(&quot;Reject H0: Variances differ significantly&quot;)
+} else {
+  print(&quot;Fail to reject H0&quot;)
+}</code></pre></div><h3>Short theory</h3><p class="description">The two-sided F-test tests equality of population variances under independent normal samples. H0: variance A = variance B. H1: variances differ. F = sample variance A / sample variance B.</p><h3>Key terms and explanation</h3><p class="description">var() calculates sample variance using n-1. var.test() returns the variance ratio, numerator/denominator degrees of freedom, p-value and confidence interval.</p><h3>Expected output / interpretation</h3><div class="output">Variance A = 6.766667; variance B = 225.333333; F = 0.030030; df = (9,9); p = 0.0000150155. Reject H0: the population variances differ significantly.</div></div></details><details class="question" id="q30" data-topic="Variance &amp; independence"><summary><span class="qnum">Q30</span><span class="qtitle">Chi-Square Test of Independence – Student Specialization Analysis</span><span class="chevron" aria-hidden="true"></span></summary><div class="content"><h3>Problem statement</h3><div class="statement"><p class="">A college wants to investigate whether gender and specialization preferences are associated. The following data represents the specialization preferences of male and female students.</p><p class="">Gender AI Data Science Cyber Security</p><p class="">Male 30 20 10</p><p class="">Female 15 25 20 Write an R program to:</p><p class="step">1. Create a contingency table using a matrix and assign appropriate row and column names.</p><p class="step">2. Calculate the row-wise totals, column-wise totals, and expected frequencies.</p><p class="step">3. Perform the Chi-Square Test of Independence using chisq.test().</p><p class="step">4. Display the chi-square statistic, degrees of freedom, expected frequencies, and p-value.</p><p class="step">5. State the null and alternative hypotheses and interpret whether gender and specialization preferences are significantly associated at a 5% significance level.</p></div><h3>Complete R program</h3><div class="codebox"><div class="codebar"><span>R · Question 30</span><button type="button" class="copy" aria-label="Copy R code for question 30">Copy code</button></div><pre tabindex="0"><code># 1. Create observed contingency table
+observed &lt;- matrix(c(30,20,10,15,25,20),
+                   nrow=2, byrow=TRUE)
+rownames(observed) &lt;- c(&quot;Male&quot;,&quot;Female&quot;)
+colnames(observed) &lt;- c(&quot;AI&quot;,&quot;Data Science&quot;,&quot;Cyber Security&quot;)
+print(observed)
+# 2. Row and column totals
+print(rowSums(observed))
+print(colSums(observed))
+print(addmargins(observed))
+# 3. Chi-square test of independence
+result &lt;- chisq.test(observed)
+# 4. Display expected counts and test statistics
+print(result$expected)
+print(result$statistic)
+print(result$parameter)
+print(result$p.value)
+# 5. State hypotheses and conclude
+print(&quot;H0: Gender and specialization are independent&quot;)
+print(&quot;H1: Gender and specialization are associated&quot;)
+if (result$p.value &lt;= 0.05) {
+  print(&quot;Reject H0: Significant association exists&quot;)
+} else {
+  print(&quot;Fail to reject H0&quot;)
+}</code></pre></div><h3>Short theory</h3><p class="description">Chi-square test of independence checks association between two categorical variables. Expected frequency = row total x column total / grand total. Test statistic = sum((O-E)^2/E). H0: independent; H1: associated.</p><h3>Key terms and explanation</h3><p class="description">addmargins() adds totals. chisq.test() compares observed and expected counts; result$parameter gives degrees of freedom = (rows-1)(columns-1). Expected counts should be adequately large.</p><h3>Expected output / interpretation</h3><div class="output">Expected counts in each row: 22.5, 22.5, 15. Chi-square = 8.888889; df = 2; p = 0.011744. Reject H0: evidence of a significant association.</div></div></details></section><p id="empty" hidden>No matching questions. Try another search or reset the filters.</p></div><noscript><p>JavaScript is disabled. Questions still expand; search and copy buttons require JavaScript.</p></noscript><p class="sr-only" id="status" role="status"></p><footer>ASA Lab Guide · 30 practical solutions based on the supplied ASA revision PDF. R programs are intended for RStudio; this website displays code, not an R execution environment.</footer></main><script>
+const questions=[...document.querySelectorAll('.question')];
+const groups=[...document.querySelectorAll('.group')];
+const search=document.getElementById('search'), topic=document.getElementById('topic');
+const count=document.getElementById('count'), empty=document.getElementById('empty');
+function filter(){const words=search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);let n=0;questions.forEach(q=>{const text=q.textContent.toLowerCase();const match=(!topic.value||q.dataset.topic===topic.value)&&words.every(w=>text.includes(w));q.hidden=!match;if(match)n++;});groups.forEach(g=>g.hidden=![...g.querySelectorAll('.question')].some(q=>!q.hidden));count.textContent=`${n} of 30 questions`;empty.hidden=n!==0;}
+search.addEventListener('input',filter);topic.addEventListener('change',filter);
+document.getElementById('expand').addEventListener('click',()=>questions.forEach(q=>{if(!q.hidden)q.open=true}));
+document.getElementById('collapse').addEventListener('click',()=>questions.forEach(q=>q.open=false));
+document.getElementById('reset').addEventListener('click',()=>{search.value='';topic.value='';filter();search.focus()});
+async function copyText(text){if(navigator.clipboard&&window.isSecureContext){try{await navigator.clipboard.writeText(text);return true}catch(e){}}const a=document.createElement('textarea');a.value=text;a.style.position='fixed';a.style.opacity='0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok;}
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const text=b.closest('.codebox').querySelector('code').textContent;const ok=await copyText(text);b.textContent=ok?'Copied!':'Select code to copy';document.getElementById('status').textContent=ok?'R code copied to clipboard':'Copy unavailable; select the code manually';setTimeout(()=>b.textContent='Copy code',1800)}));
+filter();
+</script></body></html>
